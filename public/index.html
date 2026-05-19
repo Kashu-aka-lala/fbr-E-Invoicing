@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAN FBR Digital Invoicing — Dashboard</title>
+  <meta name="description" content="UAN FBR Digital Invoicing Integration Service — PRAL DI API v1.12 Dashboard">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇵🇰</text></svg>">
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="app">
+
+  <!-- ═══ Sidebar ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h1>🇵🇰 UAN FBR Digital Invoicing</h1>
+      <div class="env-badge sandbox" id="envBadge">
+        <span class="dot"></span>
+        <span id="envText">SANDBOX</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Operations</div>
+        <div class="nav-item" data-page="scenarios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          Scenario Testing
+        </div>
+        <div class="nav-item" data-page="invoice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Invoice Builder
+        </div>
+        <div class="nav-item" data-page="payload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          Payload Inspector
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">System</div>
+        <div class="nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2m-9-11h2m18 0h2m-3.64-6.36l-1.42 1.42M6.34 17.66l-1.42 1.42m0-14.14l1.42 1.42m11.32 11.32l1.42 1.42"/></svg>
+          Configuration
+        </div>
+      </div>
+    </nav>
+    <div style="padding: 12px 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted);">
+      PRAL DI API v1.12<br>Integration Service v1.0
+    </div>
+  </aside>
+
+  <!-- ═══ Main Content ═══ -->
+  <main class="main">
+
+    <!-- ── Dashboard Page ── -->
+    <section class="page-section active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard</h2>
+          <p>UAN FBR Digital Invoicing — Real-time Status</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btn-refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            Refresh
+          </button>
+          <button class="btn btn-primary" id="btn-new-invoice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Invoice
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card blue">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Invoices</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+          <div class="stat-value" id="stat-accepted">0</div>
+          <div class="stat-label">FBR Accepted</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="stat-value" id="stat-pending">0</div>
+          <div class="stat-label">Pending Retry</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+          <div class="stat-value" id="stat-failed">0</div>
+          <div class="stat-label">Failed / Rejected</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div class="stat-value" id="stat-scenarios">16</div>
+          <div class="stat-label">Test Scenarios</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <div class="card-header"><h3>🧮 Tax Engine Status</h3></div>
+          <div class="card-body">
+            <div class="tax-breakdown">
+              <div class="tax-row"><span class="label">Standard GST Rate</span><span class="value" style="color:var(--accent)">18%</span></div>
+              <div class="tax-row"><span class="label">Further Tax (Unregistered)</span><span class="value" style="color:var(--amber)">3%</span></div>
+              <div class="tax-row"><span class="label">Punjab PRA</span><span class="value">16%</span></div>
+              <div class="tax-row"><span class="label">Sindh SRB</span><span class="value">13%</span></div>
+              <div class="tax-row"><span class="label">Balochistan BRA</span><span class="value">15%</span></div>
+              <div class="tax-row"><span class="label">KP KPRA</span><span class="value">15%</span></div>
+              <div class="tax-row"><span class="label">UOM Conversions Loaded</span><span class="value" style="color:var(--green)">38 units</span></div>
+              <div class="tax-row"><span class="label">HS/PCT Codes Loaded</span><span class="value" style="color:var(--green)">40+ items</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>🔗 API Connection</h3></div>
+          <div class="card-body">
+            <div class="tax-breakdown">
+              <div class="tax-row"><span class="label">Service Status</span><span class="value badge badge-success" id="apiStatus">● Online</span></div>
+              <div class="tax-row"><span class="label">Environment</span><span class="value" id="apiEnv">Sandbox</span></div>
+              <div class="tax-row"><span class="label">API Base URL</span><span class="value" style="font-size:11px;color:var(--text-muted)" id="apiUrl">—</span></div>
+              <div class="tax-row"><span class="label">Auth Token</span><span class="value" id="authStatus">—</span></div>
+              <div class="tax-row"><span class="label">Retry Worker</span><span class="value" id="retryStatus">Disabled (Sandbox)</span></div>
+              <div class="tax-row"><span class="label">Server Uptime</span><span class="value" id="serverUptime">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Scenarios Page ── -->
+    <section class="page-section" id="page-scenarios">
+      <div class="page-header">
+        <div>
+          <h2>FBR Scenario Testing</h2>
+          <p>Mandatory compliance testing suite — SN001 through SN028</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="btnRunAll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Run All Scenarios
+          </button>
+        </div>
+      </div>
+      <div class="scenarios-grid" id="scenariosGrid">
+        <div class="loading-overlay"><div class="spinner"></div> Loading scenarios...</div>
+      </div>
+    </section>
+
+    <!-- ── Invoice Builder Page ── -->
+    <section class="page-section" id="page-invoice">
+      <div class="page-header">
+        <div>
+          <h2>Invoice Builder</h2>
+          <p>Create and submit invoices to FBR</p>
+        </div>
+      </div>
+      <div class="content-grid">
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><h3>📝 Invoice Details</h3></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Invoice Number</label>
+                  <input class="form-input" id="inv-number" placeholder="INV-2026-001" value="INV-2026-001">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Invoice Type</label>
+                  <select class="form-select" id="inv-type">
+                    <option value="SI">Sales Invoice (SI)</option>
+                    <option value="SRI">Sales Return (SRI)</option>
+                    <option value="CDN">Credit Note (CDN)</option>
+                    <option value="DDN">Debit Note (DDN)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Payment Mode</label>
+                  <select class="form-select" id="inv-payment">
+                    <option value="1">Cash</option>
+                    <option value="2">Card</option>
+                    <option value="3">Digital Wallet</option>
+                    <option value="4">Credit</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Buyer Type</label>
+                  <select class="form-select" id="inv-buyer-type">
+                    <option value="registered">Registered (has STRN)</option>
+                    <option value="unregistered">Unregistered</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><h3>👤 Buyer Information</h3></div>
+            <div class="card-body">
+              <div class="form-row" id="buyerRegFields">
+                <div class="form-group"><label class="form-label">Buyer NTN</label><input class="form-input" id="inv-buyer-ntn" placeholder="1234567-8"></div>
+                <div class="form-group"><label class="form-label">Buyer STRN</label><input class="form-input" id="inv-buyer-strn" placeholder="1234567890123"></div>
+              </div>
+              <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" id="inv-buyer-name" placeholder="Buyer Trading Co." value="Demo Buyer Trading Co."></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="inv-buyer-addr" placeholder="Lahore, Pakistan" value="123 Market Road, Lahore"></div>
+                <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="inv-buyer-phone" placeholder="042-35761234" value="042-35761234"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>📦 Line Items</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-add-item">+ Add Item</button>
+            </div>
+            <div class="card-body">
+              <div id="lineItemsContainer"></div>
+              <button class="btn btn-primary" style="width:100%;margin-top:12px" id="btn-submit-invoice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                Submit to FBR
+              </button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="position:sticky;top:28px">
+            <div class="card-header"><h3>📊 Live Tax Preview</h3></div>
+            <div class="card-body" id="taxPreviewPanel">
+              <p style="color:var(--text-muted);font-size:13px;text-align:center;padding:30px 0">Add items to see tax breakdown</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Payload Inspector Page ── -->
+    <section class="page-section" id="page-payload">
+      <div class="page-header">
+        <div>
+          <h2>Payload Inspector</h2>
+          <p>Preview and inspect FBR-formatted JSON payloads</p>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <h3>Select Scenario to Inspect</h3>
+          <div style="display:flex;gap:8px">
+            <select class="form-select" id="inspectScenario" style="width:200px">
+              <option value="">Choose scenario...</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btn-inspect">Inspect</button>
+          </div>
+        </div>
+      </div>
+      <div class="content-grid" id="inspectorPanels" style="display:none">
+        <div class="card">
+          <div class="card-header"><h3>📤 Request Payload</h3><span class="badge badge-info">FBR JSON Schema</span></div>
+          <div class="card-body"><div class="json-viewer" id="requestPayload"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📊 Computed Totals & Meta</h3></div>
+          <div class="card-body">
+            <div id="computedTotals"></div>
+            <div id="processedItemsList" style="margin-top:16px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Settings Page ── -->
+    <section class="page-section" id="page-settings">
+      <div class="page-header">
+        <div><h2>Configuration</h2><p>Service & API connection settings</p></div>
+      </div>
+      <div class="content-grid">
+        <div class="card">
+          <div class="card-header"><h3>🔐 PRAL Security Token</h3></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Bearer Token</label>
+              <input class="form-input" id="cfg-token" type="password" placeholder="Enter your PRAL security token">
+            </div>
+            <button class="btn btn-primary" id="btn-update-token">Update Token</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>🏢 Company Master Data</h3></div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">NTN</label><input class="form-input" id="cfg-ntn" placeholder="YOUR_NTN" disabled></div>
+              <div class="form-group"><label class="form-label">STRN</label><input class="form-input" id="cfg-strn" placeholder="YOUR_STRN" disabled></div>
+            </div>
+            <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" id="cfg-name" placeholder="YOUR_BUSINESS_NAME" disabled></div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Company data is configured via the <code>.env</code> file. Restart the server after changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═══ Modal ═══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="btn-close-modal">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ═══ Toast Container ═══ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

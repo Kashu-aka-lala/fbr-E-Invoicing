@@ -1,0 +1,36 @@
+{
+  "name": "fbr-di-integration",
+  "version": "1.0.0",
+  "description": "FBR Digital Invoicing Integration Service via PRAL DI API v1.12",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate": "npx knex migrate:latest --knexfile knexfile.js",
+    "migrate:rollback": "npx knex migrate:rollback --knexfile knexfile.js",
+    "seed": "npx knex seed:run --knexfile.js",
+    "test:scenarios": "node src/testing/scenarioRunner.js",
+    "worker:retry": "node src/sync/retryWorker.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "helmet": "^8.0.0",
+    "knex": "^3.1.0",
+    "pg": "^8.13.0",
+    "qrcode": "^1.5.4",
+    "uuid": "^10.0.0",
+    "winston": "^3.14.0",
+    "node-cron": "^3.0.3",
+    "express-rate-limit": "^7.4.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
