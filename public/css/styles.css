@@ -290,6 +290,10 @@ body {
   border-radius: 8px; color: var(--text-primary);
   font-family: inherit; font-size: 13px; transition: var(--transition);
 }
+.form-select option {
+  background: #111827;
+  color: #f1f5f9;
+}
 .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 .form-input::placeholder { color: var(--text-muted); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
